@@ -1,0 +1,19 @@
+# Generated Java builds and Windows launchers
+/build/
+/dist/
+*.class
+*.exe
+*.zip
+
+# Local parking records and attendant account
+/data/
+.env
+.env.*
+
+# Machine-specific IDE settings
+/nbproject/private/
+/.idea/
+/.vscode/
+*.log
+Thumbs.db
+Desktop.ini

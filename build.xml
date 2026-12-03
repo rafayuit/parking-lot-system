@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ParkingLotSystem" default="jar" basedir=".">
+    <property name="src" location="src"/>
+    <property name="test.src" location="test"/>
+    <property name="classes" location="build/classes"/>
+    <property name="test.classes" location="build/test-classes"/>
+    <property name="dist" location="dist"/>
+    <property name="app.jar" location="${dist}/ParkingLotSystem.jar"/>
+
+    <target name="compile" description="Compile the Java 11 sources">
+        <mkdir dir="${classes}"/>
+        <javac srcdir="${src}" destdir="${classes}" release="11" encoding="UTF-8"
+               debug="true" includeantruntime="false"/>
+        <copy todir="${classes}/web">
+            <fileset dir="web"/>
+        </copy>
+    </target>
+
+    <target name="jar" depends="compile" description="Build the runnable application">
+        <mkdir dir="${dist}"/>
+        <jar destfile="${app.jar}" basedir="${classes}">
+            <manifest>
+                <attribute name="Main-Class" value="parking.WebApp"/>
+                <attribute name="Implementation-Title" value="Parking Lot System"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="compile" description="Open the local browser dashboard">
+        <java classname="parking.WebApp" classpath="${classes}" fork="true"
+              dir="${basedir}" failonerror="true"/>
+    </target>
+
+    <target name="test" depends="compile" description="Run the parking workflow checks">
+        <mkdir dir="${test.classes}"/>
+        <javac srcdir="${test.src}" destdir="${test.classes}" classpath="${classes}"
+               release="11" encoding="UTF-8" includeantruntime="false"/>
+        <java classname="parking.ParkingLotChecks" fork="true" failonerror="true">
+            <classpath>
+                <pathelement location="${classes}"/>
+                <pathelement location="${test.classes}"/>
+            </classpath>
+        </java>
+    </target>
+
+    <target name="clean" description="Remove generated classes and JAR">
+        <delete dir="build"/>
+        <delete dir="${dist}"/>
+    </target>
+    <target name="rebuild" depends="clean,jar" description="Clean and build the application"/>
+</project>
