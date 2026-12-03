@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parkside · Parking desk</title><link rel="stylesheet" href="/app.css"><script src="/app.js" defer></script></head>
+<body>
+<section class="login-page" id="login-page">
+ <div class="login-story"><a class="brand" href="/"> <span class="brand-icon">P<span>&bull;</span></span> parkside</a><div><div class="eyebrow">THE ATTENDANT WORKSPACE</div><h1>A smooth arrival.<br>A simple goodbye.</h1><p>Manage every space, ticket and vehicle movement from your parking desk.</p><div class="login-road" aria-hidden="true"><span>P</span><i></i><b></b></div></div><small>Parking Lot System &middot; Java OOP Project</small></div>
+ <div class="login-form-panel"><form id="login-form"><div class="eyebrow">WELCOME BACK</div><h2>Attendant sign in</h2><p>Enter your attendant ID and password to open the desk.</p><label class="field-label" for="attendant-id">Attendant ID</label><input id="attendant-id" name="id" class="login-input" autocomplete="username" maxlength="80" required placeholder="Enter attendant ID"><label class="field-label" for="attendant-password">Password</label><input id="attendant-password" name="password" class="login-input" type="password" autocomplete="current-password" maxlength="128" required placeholder="Enter password"><label class="show-password"><input id="show-password" type="checkbox"> Show password</label><p class="form-error" id="login-error" role="alert"></p><button class="primary full" id="login-button">Sign in &rarr;</button><p class="login-local">Local attendant access &middot; Parking management</p></form></div>
+</section>
+<div id="workspace" hidden>
+<aside class="sidebar">
+ <a class="brand" href="/"><span class="brand-icon">P<span>•</span></span> parkside</a>
+ <div class="workspace-label">PARKING MANAGEMENT</div>
+ <nav aria-label="Parking workspace"><a class="nav-link active" href="#overview"><span aria-hidden="true">&#9638;</span> Overview</a><a class="nav-link" href="#vehicles"><span aria-hidden="true">&#9636;</span> Active vehicles <b id="nav-count">0</b></a><a class="nav-link" href="#cctv"><span aria-hidden="true">&#9673;</span> CCTV simulation</a><a class="nav-link" href="#earnings"><span aria-hidden="true">&#8376;</span> Earnings</a><a class="nav-link" href="#rates"><span aria-hidden="true">&#9719;</span> Parking rates</a></nav>
+ <div class="sidebar-note"><span class="live-dot"></span> Local workspace<p>Your parking desk, all in one place.</p></div>
+ <div class="profile"><div class="avatar">AR</div><div><strong id="attendant-name">Attendant</strong><small>Parking attendant</small></div></div>
+</aside>
+<main id="workspace-main">
+ <header><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-page">Overview</b></div><div class="header-right"><span id="connection"><i class="live-dot"></i> Connecting</span><time id="date"></time><button class="logout-button" id="logout-button">Sign out</button></div></header>
+ <section class="page-heading"><div><div class="eyebrow" id="page-eyebrow">YOUR PARKING, AT A GLANCE</div><h1 id="page-title">Let's keep things moving.</h1><p id="page-caption">A clear view of every space and every arrival.</p></div><button class="primary" id="entry-button"><span>＋</span> Vehicle entry</button></section>
+ <div class="connection-error" id="connection-error" hidden>Connection lost. Reconnecting to your parking desk…</div>
+ <section class="stats" id="overview" data-view="overview" aria-label="Parking overview">
+  <article class="stat"><span class="stat-label">Available spaces <span class="stat-symbol green">↗</span></span><div><strong id="free">—</strong><span class="stat-caption">ready for arrivals</span></div><div class="mini-slots" id="mini-slots"></div></article>
+  <article class="stat"><span class="stat-label">Occupied spaces <span class="stat-symbol purple">P</span></span><div><strong id="occupied">—</strong><span class="stat-caption">vehicles parked</span></div><div class="occupancy-track"><div id="occupancy-bar"></div></div></article>
+  <article class="stat"><span class="stat-label">Lot occupancy <span class="stat-symbol sand">◴</span></span><div><strong id="percent">—</strong><span class="stat-caption">of 12 total spaces</span></div><small id="mix">Waiting for your parking lot</small></article>
+ </section>
+ <section class="revenue-panel" id="earnings" data-view="earnings" hidden>
+  <div class="panel-heading"><div><h2>Parking earnings</h2><p>Collections by checkout date &middot; Pakistan time</p></div><label class="earnings-date">Report date<input type="date" id="report-date" aria-label="Earnings report date"></label></div>
+  <div class="revenue-cards">
+   <article><span>Collected today</span><strong id="today-income">PKR 0</strong><small id="today-payments">0 paid checkouts</small></article>
+   <article><span>Active parking fees</span><strong id="active-income">PKR 0</strong><small>Current fees for parked vehicles</small></article>
+   <article><span>Total collected</span><strong id="all-income">PKR 0</strong><small id="all-payments">0 paid checkouts</small></article>
+  </div>
+  <div class="daily-report"><div class="report-summary"><span id="selected-day-label">Selected day</span><strong id="selected-income">PKR 0</strong><small id="selected-count">0 paid checkouts</small></div><div class="daily-bars" id="daily-bars" aria-label="Daily parking collections"></div></div>
+  <div class="table-wrap"><table><thead><tr><th>PAID TICKET</th><th>VEHICLE</th><th>TIME PARKED</th><th>CHECKOUT</th><th>AMOUNT PAID</th></tr></thead><tbody id="payments-list"></tbody></table></div>
+  <p class="payments-empty" id="payments-empty">No payments recorded for this day.</p>
+  <p class="revenue-note">Confirm a checkout to record a collection. Payment history starts with this version.</p>
+ </section>
+ <section class="lot-panel" data-view="overview">
+  <div class="panel-heading"><div><h2>Parking overview <span class="floor-tag">Ground floor</span></h2><p>Choose an occupied space to view its ticket.</p></div><div class="legend"><span><i class="legend-dot free"></i> Available</span><span><i class="legend-dot taken"></i> Occupied</span></div></div>
+  <div class="parking-surface"><div class="parking-row" id="row-top"></div><div class="drive-lane"><span>ENTRY <b>→</b></span><div class="road-line"></div><span><b>→</b> EXIT</span><div class="moving-car"></div></div><div class="parking-row bottom" id="row-bottom"></div></div>
+  <div class="lot-footer"><span><i class="live-dot"></i> Updated automatically</span><span>12 shared spaces <span class="separator">·</span> Cars & bikes</span></div>
+ </section>
+ <section class="cctv-panel" id="cctv" data-view="cctv" hidden>
+  <div class="panel-heading"><div><h2>CCTV simulation <span class="floor-tag">Ground floor</span></h2><p>Watch vehicles arrive and park in their assigned spaces.</p></div><label class="camera-select">Camera <select id="camera-view" aria-label="Camera view"><option value="lot">CAM 01 · Parking lot</option><option value="gate">CAM 02 · Entrance</option></select></label></div>
+  <div class="camera-monitor">
+   <div class="camera-hud"><span><i class="rec-dot"></i> SIMULATION <b id="camera-name">CAM 01</b></span><time id="camera-clock"></time></div>
+   <div class="camera-viewport" id="camera-viewport"><div class="camera-world" id="camera-world">
+    <div class="camera-boundary top-boundary"></div><div class="camera-boundary bottom-boundary"></div>
+    <div class="camera-slots" id="camera-slots"></div>
+    <div class="camera-road"><span>ENTRY →</span><i></i><span>→ EXIT</span></div>
+    <div class="gate-post"><span class="gate-arm" id="gate-arm"></span></div>
+    <div class="gate-post exit-gate-post"><span class="gate-arm" id="exit-gate-arm"></span></div><div id="camera-vehicles"></div>
+   </div></div>
+   <div class="camera-bottom"><span id="camera-status" role="status">Ready for arrivals</span><span id="camera-availability">12 spaces</span></div>
+  </div>
+  <div class="simulation-controls"><div><button class="primary" id="simulate-car" disabled>＋ Simulate car</button><button class="secondary" id="simulate-bike" disabled>＋ Simulate bike</button><button class="replay-button" id="replay-arrivals" disabled>↻ Replay arrivals</button></div><p>Demo arrivals issue saved parking tickets at standard rates. Use Vehicle departure to release a parked vehicle.</p><div class="departure-controls"><label for="exit-vehicle">Vehicle departure</label><select id="exit-vehicle" aria-label="Vehicle to exit"><option value="">Choose a parked vehicle</option></select><button class="departure-button" id="simulate-exit" disabled>Simulate exit &rarr;</button></div></div>
+ </section>
+ <section class="vehicles-panel" id="vehicles" data-view="vehicles" hidden><div class="panel-heading"><div><h2>Active vehicles <span class="count-pill" id="vehicle-count">0</span></h2><p>View tickets or choose Release to check out a vehicle.</p></div><label class="search"><span>⌕</span><input id="search" placeholder="Search plate or ticket…" aria-label="Search number plate or ticket"></label></div>
+ <div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>TICKET</th><th>SPACE</th><th>ENTRY TIME</th><th>TIME PARKED</th><th>CURRENT FEE</th><th></th></tr></thead><tbody id="vehicle-list"></tbody></table></div>
+ <div id="empty" class="empty"><div class="empty-symbol">P</div><h3>Your lot is ready.</h3><p>Register a vehicle to issue your first parking ticket.</p><button class="text-button" id="empty-entry">Register a vehicle →</button></div>
+ </section>
+<section class="rates-panel" id="rates" data-view="rates" hidden>
+ <div class="panel-heading"><div><h2>Hourly parking charges</h2><p>One hour minimum. Each additional partial hour rounds up.</p></div></div>
+ <div class="rate-cards"><article><span class="rate-type">Car</span><strong>PKR 100 <small>/ started hour</small></strong><p>For a car parked for 1 hour and 1 minute, the charge is PKR 200.</p></article><article><span class="rate-type">Bike</span><strong>PKR 50 <small>/ started hour</small></strong><p>For a bike parked for 1 hour and 1 minute, the charge is PKR 100.</p></article></div>
+ <div class="table-wrap"><table><thead><tr><th>TIME PARKED</th><th>CAR</th><th>BIKE</th></tr></thead><tbody><tr><td>Up to 1 hour</td><td>PKR 100</td><td>PKR 50</td></tr><tr><td>Over 1 hour, up to 2 hours</td><td>PKR 200</td><td>PKR 100</td></tr><tr><td>Over 2 hours, up to 3 hours</td><td>PKR 300</td><td>PKR 150</td></tr></tbody></table></div>
+ </section>
+ <footer>Parkside <span>Parking Lot System · OOP Java Project</span></footer>
+</main>
+<dialog id="entry-dialog"><form id="entry-form"><div class="modal-head"><div><div class="eyebrow">NEW ARRIVAL</div><h2>Welcome to the lot.</h2></div><button class="close" type="button" data-close aria-label="Close">×</button></div><p class="modal-intro">We'll find a space and issue a ticket for your driver.</p><label class="field-label">Vehicle type</label><div class="type-picker"><label><input type="radio" name="type" value="Car" checked><span><b>Car</b><small>PKR 100 / hour</small></span></label><label><input type="radio" name="type" value="Bike"><span><b>Bike</b><small>PKR 50 / hour</small></span></label></div><label class="field-label" for="plate">Number plate</label><input id="plate" name="plate" class="plate-input" placeholder="ABC-123" minlength="2" maxlength="16" required autocomplete="off"><p class="hint">Letters and numbers, with optional spaces or hyphens.</p><div class="notice">A space is assigned automatically. Each started hour is charged, with a one-hour minimum.</div><p class="form-error" id="entry-error" role="alert"></p><button class="primary full" id="register-button">Issue parking ticket <span>→</span></button></form></dialog>
+<dialog id="ticket-dialog"><div class="modal-head"><div><div class="eyebrow" id="ticket-eyebrow">ACTIVE TICKET</div><h2 id="ticket-title">Parking ticket</h2></div><button class="close" data-close aria-label="Close">×</button></div><div class="ticket-visual"><span id="ticket-plate"></span><span id="ticket-subtitle"></span></div><dl id="ticket-details"></dl><div class="ticket-total"><span id="total-label">Current fee</span><strong id="ticket-fee"></strong></div><p id="ticket-note" class="hint">Final fee is calculated when payment is confirmed.</p><button class="secondary full" id="receipt-close" hidden>Done</button></dialog>
+<dialog id="release-dialog" aria-labelledby="release-heading"><div class="modal-head"><div><div class="eyebrow">VEHICLE RELEASE</div><h2 id="release-heading">Confirm vehicle checkout</h2></div><button class="close" type="button" data-close aria-label="Cancel release">&times;</button></div><div class="ticket-visual"><span id="release-plate"></span><span id="release-summary"></span></div><dl id="release-details"></dl><div class="ticket-total"><span>Amount to collect</span><strong id="release-fee"></strong></div><p class="hint">Confirm payment to release this vehicle and start its exit animation.</p><label class="payment-check"><input type="checkbox" id="payment-confirmed"> Payment received. Release this vehicle.</label><p class="form-error" id="checkout-error" role="alert"></p><button type="button" class="primary full" id="checkout-button" disabled>Confirm payment &amp; release vehicle</button><button type="button" class="secondary full" data-close>Keep vehicle parked</button></dialog>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>
